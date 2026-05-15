@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeSim Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">⇆</span>
+        <div>
+          <h1>BridgeSim Engine</h1>
+          <p>Simulador de construcción de puentes</p>
+        </div>
+      </div>
+      <button id="toggleTheme" class="icon-button" title="Cambiar tema">☀️</button>
+    </header>
+
+    <main class="layout">
+      <section class="canvas-panel">
+        <div class="canvas-header">
+          <div>
+            <span class="badge">Modo</span>
+            <span id="modeLabel">Añadir nodo</span>
+          </div>
+          <div class="toolbar">
+            <button id="btnAddNode" class="pill active">Nodo</button>
+            <button id="btnAddBar" class="pill">Arista</button>
+            <button id="btnMove" class="pill">Mover</button>
+            <button id="btnTest" class="pill">Probar</button>
+          </div>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="bridgeCanvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-block glass">
+          <h2>Materiales</h2>
+          <div class="materials" id="materialOptions"></div>
+        </div>
+
+        <div class="panel-block glass">
+          <h2>Control de pieza</h2>
+          <div class="control-grid">
+            <label>
+              <span>Ángulo</span>
+              <input id="angleInput" type="range" min="0" max="180" value="45" />
+            </label>
+            <label>
+              <span>Longitud</span>
+              <input id="lengthInput" type="range" min="40" max="220" value="140" />
+            </label>
+          </div>
+          <p class="hint">Usa el avance previo para rotar y ajustar barras antes de colocarlas.</p>
+        </div>
+
+        <div class="panel-block glass stats-panel">
+          <h2>Estadísticas</h2>
+          <div class="stat-row"><span>Peso total</span><strong id="statWeight">0 kg</strong></div>
+          <div class="stat-row"><span>Distancia total</span><strong id="statLength">0 m</strong></div>
+          <div class="stat-row"><span>Costo total</span><strong id="statCost">$0</strong></div>
+          <div class="stat-row"><span>Centro de masa</span><strong id="statCOM">-</strong></div>
+          <div class="stat-row"><span>Resistencia</span><strong id="statResistance">-</strong></div>
+          <div class="stat-row"><span>Estabilidad</span><strong id="stabilityLabel">N/A</strong></div>
+          <div class="stat-row"><span>Seguridad</span><strong id="statSafety">-</strong></div>
+          <div class="stat-row"><span>Deformación</span><strong id="statDeformation">0</strong></div>
+          <div class="stat-row"><span>Conectado</span><strong id="statConnected">Sí</strong></div>
+          <div class="stat-row"><span>Barras</span><strong id="statBars">0</strong></div>
+          <div class="stat-row"><span>Nodos</span><strong id="statNodes">0</strong></div>
+        </div>
+
+        <div class="panel-block glass info-panel">
+          <h2>Ayuda rápida</h2>
+          <ul>
+            <li>Haz clic en el lienzo para añadir nodos.</li>
+            <li>En modo barra: selecciona dos nodos en secuencia para conectar.</li>
+            <li>En modo mover: arrastra nodos existentes.</li>
+            <li>Prueba de vehículo: verifica estabilidad en tiempo real.</li>
+            <li>Clic derecho en un nodo para eliminarlo.</li>
+            <li>Atajos: N (nodo), B (barra), M (mover), T (prueba), Del (eliminar nodo).</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

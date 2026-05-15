@@ -1,0 +1,358 @@
+:root {
+  --bg: #0f1220;
+  --surface: rgba(18, 25, 44, 0.92);
+  --surface-strong: rgba(24, 36, 72, 0.95);
+  --text: #e7ebff;
+  --text-muted: #98a8c7;
+  --accent: #5c9dff;
+  --accent-soft: rgba(92, 157, 255, 0.16);
+  --danger: #ff6b6b;
+  --warning: #ffb36b;
+  --success: #5fd8a5;
+  --border: rgba(255, 255, 255, 0.11);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, rgba(94, 141, 255, 0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(100, 255, 217, 0.08), transparent 20%),
+    linear-gradient(180deg, #080a14 0%, #0f1220 55%, #141825 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1600px, calc(100vw - 24px));
+  margin: 24px auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 28px;
+  background: rgba(18, 24, 50, 0.86);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(92, 157, 255, 0.16);
+  color: var(--accent);
+  font-size: 24px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.icon-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.canvas-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.canvas-header,
+.side-panel .panel-block {
+  background: rgba(18, 25, 44, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.canvas-header .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-width: 90px;
+  color: var(--text);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.pill.active,
+.pill:hover {
+  background: rgba(92, 157, 255, 0.16);
+  border: 1px solid rgba(92, 157, 255, 0.45);
+}
+
+.canvas-container {
+  position: relative;
+  min-height: 780px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 10%, rgba(92, 157, 255, 0.16), transparent 16%),
+    linear-gradient(180deg, rgba(20, 27, 54, 0.96), rgba(10, 12, 22, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#bridgeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  position: relative;
+}
+
+.canvas-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.inline-stat {
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(10, 14, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.side-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.panel-block h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.materials {
+  display: grid;
+  gap: 12px;
+}
+
+.material-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(15, 19, 38, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: border 0.2s ease;
+}
+
+.material-card.active {
+  border-color: rgba(92, 157, 255, 0.7);
+}
+
+.material-card span {
+  display: block;
+}
+
+.material-card .material-name {
+  font-weight: 600;
+}
+
+.material-card .material-stats {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.material-chip {
+  width: 10px;
+  height: 38px;
+  border-radius: 14px;
+}
+
+.control-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.control-grid label {
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.control-grid input[type="range"] {
+  width: 100%;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.stats-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-row strong.safety-safe {
+  color: var(--success);
+}
+
+.stat-row strong.safety-warning {
+  color: var(--warning);
+}
+
+.stat-row strong.safety-danger {
+  color: var(--danger);
+}
+
+.info-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+}
+
+.info-panel li {
+  margin-bottom: 10px;
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.light-mode {
+  color: #0f172a;
+  background: linear-gradient(180deg, #f5f7ff 0%, #e7ecff 100%);
+}
+
+body.light-mode .topbar,
+body.light-mode .canvas-header,
+body.light-mode .side-panel .panel-block,
+body.light-mode .canvas-container {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+body.light-mode .pill.active,
+body.light-mode .pill:hover {
+  background: rgba(92, 157, 255, 0.16);
+}
+
+body.light-mode .material-card {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+body.light-mode .inline-stat,
+body.light-mode .stat-row {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+body.light-mode .brand-icon {
+  background: rgba(92, 157, 255, 0.16);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: calc(100vw - 16px);
+  }
+
+  .canvas-container {
+    min-height: 620px;
+  }
+
+  .toolbar {
+    width: 100%;
+  }
+
+  .pill {
+    min-width: auto;
+    flex: 1;
+  }
+}
